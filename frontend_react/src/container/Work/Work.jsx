@@ -1,75 +1,91 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import { works } from '../../data/content';
+import { useLightbox } from '../../components';
+import { Sparkle } from '../../components/Doodles';
 import './Work.scss';
-import {ImageZoom} from './ImageZoom.jsx';
+
+const filters = ['All', 'UI', 'Graphic', 'Illustration', 'Publisher'];
+const tagColors = {
+  UI: 'var(--sky)',
+  Graphic: 'var(--sun)',
+  Illustration: 'var(--berry)',
+  Publisher: 'var(--leaf)',
+};
 
 const Work = () => {
-  const [filterWork, setFilterWork] = useState(works);
   const [activeFilter, setActiveFilter] = useState('All');
-  const [animateCard, setAnimateCard] = useState({ y: 0, opacity: 1 });
+  const openLightbox = useLightbox();
 
-  const handleWorkFilter = (item) => {
-    setActiveFilter(item);
-    setAnimateCard([{ y: 100, opacity: 0 }]);
-
-    setTimeout(() => {
-      setAnimateCard([{ y: 0, opacity: 1 }]);
-
-      if (item === 'All') {
-        setFilterWork(works);
-      } else {
-        setFilterWork(works.filter((work) => work.tags.includes(item)));
-      }
-    }, 500);
-  };
+  const filterWork = activeFilter === 'All' ? works : works.filter((work) => work.tags.includes(activeFilter));
+  const lightboxItems = filterWork.map((w) => ({ src: w.imgUrl, caption: w.description }));
 
   return (
     <>
-      <h2 className="head-text">My Creative <span>Portfolio</span> Section</h2>
-
-      <div className="app__work-filter">
-        {['UI', 'Graphic', 'Illustration','Publisher', 'All'].map((item, index) => (
-          <div
-            key={index}
-            onClick={() => handleWorkFilter(item)}
-            className={`app__work-filter-item app__flex p-text ${activeFilter === item ? 'item-active' : ''}`}
-          >
-            {item}
-          </div>
-        ))}
+      <div className="section-intro">
+        <p className="eyebrow">
+          <Sparkle />
+          Design work
+        </p>
+        <h2 className="head-text">
+          My Creative <span>Portfolio</span> Section
+        </h2>
       </div>
 
-      <motion.div
-        animate={animateCard}
-      
-        className="app__work-portfolio"
-      >
-        {filterWork.map((work, index) => (
-          <div className="app__work-item app__flex" key={index}>
-            <div
-              className="app__work-img app__flex"
+      <div className="app__work-filter" role="tablist" aria-label="Filter work">
+        {filters.map((item) => {
+          const count = item === 'All' ? works.length : works.filter((w) => w.tags.includes(item)).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === item}
+              key={item}
+              onClick={() => setActiveFilter(item)}
+              className={`app__work-filter-item ${activeFilter === item ? 'item-active' : ''}`}
             >
-             
-              <ImageZoom
-                imageSrc={work.imgUrl}
-             
-              />
-         
-            </div>
+              {activeFilter === item && (
+                <motion.span layoutId="work-filter" className="app__work-filter-bg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
+              )}
+              <span className="app__work-filter-label">
+                {item}
+                <small>{count}</small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-            <div className="app__work-content app__flex">
-              <h4 className="bold-text">{work.title}</h4>
-              <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
-
-              <div className="app__work-tag app__flex">
-                <p className="p-text">{work.tags[0]}</p>
+      <motion.div layout className="app__work-portfolio">
+        <AnimatePresence mode="popLayout">
+          {filterWork.map((work, index) => (
+            <motion.button
+              type="button"
+              layout
+              key={work.imgUrl}
+              className="app__work-item"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.35 }}
+              onClick={() => openLightbox(lightboxItems, index)}
+            >
+              <div className="app__work-img">
+                <img src={work.imgUrl} alt={work.description} loading="lazy" />
               </div>
-            </div>
-          </div>
-        ))}
+
+              <div className="app__work-content">
+                <span className="app__work-tag" style={{ '--tag': tagColors[work.tags[0]] }}>
+                  {work.tags[0]}
+                </span>
+                <h4 className="bold-text">{work.title}</h4>
+                <p className="p-text">{work.description}</p>
+              </div>
+            </motion.button>
+          ))}
+        </AnimatePresence>
       </motion.div>
     </>
   );

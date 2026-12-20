@@ -1,157 +1,212 @@
 .app__skills {
-    flex: 1;
-    width: 100%;
-    flex-direction: column;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+}
+
+.app__skills-container {
+  width: 100%;
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem;
+
+  @media screen and (max-width: 950px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
   }
-  
-  .app__skills-container {
-    width: 80%;
-    margin-top: 3rem;
-  
+}
+
+.app__skills-subhead {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.app__skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 1.2rem 0.8rem;
+  margin-bottom: 2.8rem;
+}
+
+.app__skills-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: default;
+
+  div {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--line);
     display: flex;
-    flex-direction: row;
-  
-    @media screen and (max-width: 900px) {
-      width: 100%;
-      flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+
+    img {
+      width: 52%;
+      height: 52%;
+      object-fit: contain;
     }
   }
-  
-  .app__skills-list {
-    flex: 1;
+
+  &:hover div {
+    background: #fff4d6;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  p {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+}
+
+.app__skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.app__skills-group {
+  padding-left: 1rem;
+  border-left: 4px solid var(--group);
+
+  .bold-text {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+
+  ul {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: flex-start;
-  
-    margin-right: 5rem;
-  
-    @media screen and (max-width: 900px) {
-      margin-right: 0;
-      justify-content: center;
-      align-items: center;
-    }
+    gap: 0.45rem;
   }
-  
-  .app__skills-item {
+
+  .chip {
+    white-space: normal;
+  }
+}
+
+/* ---------- Timeline ---------- */
+
+.app__skills-exp {
+  list-style: none;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 38px;
+    top: 10px;
+    bottom: 10px;
+    border-left: 2.5px dashed var(--line);
+  }
+}
+
+.app__skills-exp-item {
+  position: relative;
+  display: flex;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.app__skills-exp-year {
+  flex: none;
+  width: 78px;
+
+  p {
+    position: relative;
+    display: inline-block;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: var(--sun);
+    border: 2px solid var(--ink);
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+}
+
+.app__skills-exp-item:nth-child(5n + 2) .app__skills-exp-year p { background: var(--berry); }
+.app__skills-exp-item:nth-child(5n + 3) .app__skills-exp-year p { background: var(--sky); }
+.app__skills-exp-item:nth-child(5n + 4) .app__skills-exp-year p { background: var(--leaf); }
+.app__skills-exp-item:nth-child(5n + 5) .app__skills-exp-year p { background: var(--lilac); }
+
+.app__skills-exp-works {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.app__skills-exp-work {
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    border-color: var(--ink);
+    transform: translateX(4px);
+  }
+
+  .p-text {
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+  }
+}
+
+.app__skills-exp-company {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 0.15rem;
+}
+
+.app__skills-ready {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius);
+  background: #e7f1e2;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+
+  ul {
+    list-style: none;
+    margin-top: 0.8rem;
+    display: flex;
     flex-direction: column;
-    text-align: center;
-  
-    margin: 1rem;
-  
-    transition: all 0.3s ease-in-out;
-  
-    div {
-      width: 90px;
-      height: 90px;
+    gap: 0.5rem;
+  }
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+
+    svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      padding: 2px;
       border-radius: 50%;
-      background-color: #fef4f5;
-  
-      img {
-        width: 50%;
-        height: 50%;
-      }
-  
-      &:hover {
-        box-shadow: 0 0 25px #fef4f5;
-      }
-  
-      @media screen and (min-width: 2000px) {
-        width: 150px;
-        height: 150px;
-      }
-  
-      @media screen and (max-width: 450px) {
-        width: 70px;
-        height: 70px;
-      }
-    }
-  
-    p {
-      font-weight: 500;
-      margin-top: 0.5rem;
-    }
-  
-    @media screen and (min-width: 2000px) {
-      margin: 1rem 2rem;
-  
-      p {
-        margin-top: 1rem;
-      }
+      background: var(--leaf);
+      color: var(--card);
+      margin-top: 1px;
     }
   }
-  
-  .app__skills-exp {
-    flex: 1;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    flex-direction: column;
-  
-    @media screen and (max-width: 900px) {
-      margin-top: 2rem;
-    }
-  }
-  
-  .app__skills-exp-item {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: flex-start;
-    margin: 1rem 0;
-  }
-  
-  .app__skills-exp-works {
-    flex: 1;
-  
-    .app__skills-exp-work {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-      cursor: pointer;
-  
-      h4 {
-        font-weight: 500;
-      }
-  
-      p {
-        font-weight: 400;
-        color: var(--gray-color);
-        margin-top: 5px;
-      }
-    }
-  }
-  
-  .app__skills-exp-year {
-    margin-right: 3rem;
-  
-    p {
-      font-weight: 800;
-      color: var(--secondary-color);
-    }
-  
-    @media screen and (max-width: 450px) {
-      margin-right: 1rem;
-    }
-  }
-  
-  .skills-tooltip {
-    max-width: 300px !important;
-    background-color: var(--white-color) !important;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.1) !important;
-    border-radius: 5px !important;
-    padding: 1rem !important;
-    color: var(--gray-color) !important;
-    text-align: center !important;
-    line-height: 1.5 !important;
-    opacity: 1 !important;
-  
-    @media screen and (min-width: 2000px) {
-      font-size: 1.75rem !important;
-      max-width: 500px !important;
-      line-height: 2 !important;
-    }
-  }
+}

@@ -1,0 +1,293 @@
+.illus {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--ink);
+  cursor: none;
+  touch-action: pan-y;
+
+  @media (hover: none) {
+    cursor: auto;
+  }
+}
+
+.illus__painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.illus__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.9s ease;
+
+  .is-revealed & {
+    opacity: 0;
+  }
+}
+
+.illus__cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: 50%;
+  border: 2px dashed rgba(52, 40, 42, 0.75);
+  background: radial-gradient(circle, rgba(52, 40, 42, 0.9) 0 3px, transparent 4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.illus__layout {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 7rem 4.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  pointer-events: none;
+
+  @media screen and (max-width: 900px) {
+    padding: 6rem 1rem 1.5rem;
+  }
+}
+
+.illus__panel,
+.illus__palette {
+  pointer-events: auto;
+  cursor: auto;
+  background: rgba(255, 253, 249, 0.94);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.illus__panel {
+  max-width: 480px;
+  padding: 1.8rem 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  .head-text {
+    text-align: left;
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+  }
+
+  .eyebrow svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.illus__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.illus__brushes {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+
+  button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    i {
+      display: block;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    &.is-active {
+      background: var(--sun);
+      border-color: var(--ink);
+    }
+  }
+}
+
+.illus__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: var(--sun);
+    transform: translateY(-2px);
+  }
+}
+
+.illus__hint {
+  align-self: center;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.85);
+  font-size: 1.5rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.illus__palette {
+  align-self: stretch;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  @media screen and (max-width: 800px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+}
+
+.illus__swatches {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.25rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.illus__swatch {
+  flex: none;
+  width: 92px;
+  height: 64px;
+  padding: 0;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--paper-2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+
+  &.is-active {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 3px var(--sun), 3px 5px 0 3px var(--ink);
+  }
+
+  @media screen and (max-width: 500px) {
+    width: 72px;
+    height: 52px;
+  }
+}
+
+.illus__caption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+
+  .hand-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 800px) {
+    justify-content: space-between;
+  }
+}
+
+/* Phones: smaller panels so more of the painting shows */
+@media screen and (max-width: 600px) {
+  .illus__layout {
+    min-height: 118vh;
+    min-height: 118svh;
+  }
+
+  .illus__panel {
+    padding: 1.2rem 1.2rem 1.1rem;
+    gap: 0.5rem;
+
+    .p-text {
+      display: none;
+    }
+
+    .head-text {
+      font-size: 1.9rem;
+    }
+  }
+
+  .illus__tools {
+    margin-top: 0.2rem;
+  }
+
+  .illus__hint {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .illus__palette {
+    padding: 0.8rem;
+  }
+
+  .illus__caption {
+    .hand-text {
+      font-size: 1.25rem;
+    }
+
+    .illus__tool {
+      flex: none;
+    }
+  }
+}

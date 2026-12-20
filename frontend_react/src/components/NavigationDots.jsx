@@ -1,19 +1,27 @@
-/* eslint-disable jsx-a11y/control-has-associated-label */
-/* eslint-disable jsx-a11y/anchor-has-content */
-
 import React from 'react';
 
-const NavigationDots = ({ active }) => (
-  <div className="app__navigation">
-    {['home', 'about', 'work', 'skills', 'contact'].map((item, index) => (
-      <a
-        href={`#${item}`}
-        key={item + index}
-        className="app__navigation-dot"
-        style={active === item ? { backgroundColor: '#313BAC' } : {}}
-      />
-    ))}
-  </div>
-);
+import { sections } from '../constants';
+import useActiveSection from '../hooks/useActiveSection';
+
+const ids = sections.map((s) => s.id);
+
+const NavigationDots = () => {
+  const active = useActiveSection(ids);
+
+  return (
+    <nav className="app__navigation" aria-label="Section navigation">
+      {sections.map(({ id, label }) => (
+        <a
+          href={`#${id}`}
+          key={id}
+          aria-label={label}
+          className={`app__navigation-dot ${active === id ? 'is-active' : ''}`}
+        >
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+};
 
 export default NavigationDots;

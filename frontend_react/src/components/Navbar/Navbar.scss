@@ -1,173 +1,174 @@
 .app__navbar {
-    width: 100%;
-  
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  
-    padding: 1rem 2rem;
-    background: rgba(255, 255, 255, 0.25);
-    // box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    position: fixed;
-    z-index: 2;
+  position: fixed;
+  z-index: 30;
+  top: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 1.5rem));
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(251, 246, 238, 0.6);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1.5px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &.is-scrolled {
+    background: rgba(255, 253, 249, 0.86);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
   }
-  
-  .app__navbar-logo {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-  
-    img {
-      width: 70px;
-      height: 70px;
-  
-      @media screen and (min-width: 2000px) {
-        width: 180px;
-        height: 40px;
-      }
-    }
+}
+
+.app__navbar-logo img {
+  width: 48px;
+  height: 48px;
+  transition: transform 0.4s ease;
+
+  &:hover {
+    transform: rotate(-10deg) scale(1.05);
   }
-  
-  .app__navbar-links {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  
-    list-style: none;
-  
-    li {
-      margin: 0 1rem;
-      cursor: pointer;
-  
-      flex-direction: column;
-  
-      div {
-        width: 5px;
-        height: 5px;
-        background: transparent;
-        border-radius: 50%;
-  
-        margin-bottom: 5px;
-      }
-  
-      a {
-        color: var(--gray-color);
-        text-decoration: none;
-        flex-direction: column;
-  
-        text-transform: uppercase;
-        font-weight: 500;
-  
-        transition: all 0.3s ease-in-out;
-  
-        &:hover {
-          color: var(--secondary-color);
-        }
-      }
-  
-      &:hover {
-        div {
-          background: var(--secondary-color);
-        }
-      }
-    }
-  
-    @media screen and (max-width: 900px) {
-      display: none;
-    }
-  }
-  
-  .app__navbar-menu {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
+}
+
+.app__navbar-links {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.1rem;
+  list-style: none;
+
+  a {
     position: relative;
-  
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--secondary-color);
-  
-  
-    svg {
-      width: 70%;
-      height: 70%;
-      color: var(--white-color);
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--ink);
     }
-  
-    div {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      z-index: 5;
-  
-      padding: 1rem;
-  
-      width: 80%;
-      height: 100vh;
-      
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-end;
-      flex-direction: column;
-      
-      background: url('../../assets/bgWhite.png');
-      background-color: var(--white-color);
-      background-size: cover;
-      background-repeat: repeat;
-  
-      /* top box shadow */
-      box-shadow: 0px 0px 20px rgba(168, 168, 168, 0.15);
-  
-      svg {
-        width: 35px;
-        height: 35px;
-        color: var(--secondary-color);
-        margin: 0.5rem 1rem;
-      }
-  
-      ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        width: 100%;
-  
-        display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        flex-direction: column;
-  
-        li {
-          margin: 1rem;
-  
-          a {
-            color: var(--gray-color);
-            text-decoration: none;
-            font-size: 1rem;
-            text-transform: uppercase;
-            font-weight: 500;
-  
-            transition: all 0.3s ease-in-out;
-  
-            &:hover {
-              color: var(--secondary-color);
-            }
-          }
-        }
-      }
-  
-      @media screen and (min-width: 900px) {
-        display: none;
-      }
-    }
-  
-    @media screen and (min-width: 900px) {
-      display: none;
+
+    &.is-active {
+      color: var(--ink);
     }
   }
+
+  .app__navbar-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .app__navbar-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--sun);
+    border: 1.5px solid var(--ink);
+  }
+
+  @media screen and (max-width: 1060px) {
+    display: none;
+  }
+}
+
+.app__navbar .app__navbar-cta {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+
+  @media screen and (max-width: 1060px) {
+    margin-left: auto;
+  }
+
+  @media screen and (max-width: 420px) {
+    display: none;
+  }
+}
+
+.app__navbar-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    color: var(--ink);
+  }
+
+  @media screen and (max-width: 1060px) {
+    display: flex;
+  }
+
+  @media screen and (max-width: 420px) {
+    margin-left: auto;
+  }
+}
+
+.app__navbar-sheet {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(360px, 86vw);
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  border-left: 1.5px solid var(--line);
+  box-shadow: -20px 0 60px rgba(52, 40, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+
+  ul {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  a {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+
+    &.is-active {
+      color: var(--accent);
+      font-style: italic;
+    }
+  }
+}
+
+.app__navbar-close {
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}

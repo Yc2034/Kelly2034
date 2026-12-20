@@ -12,6 +12,28 @@
 
 新增一张作品图：把图片放进 `src/assets/content/works/`，在 `content.js` 顶部 `import` 进来，再往 `works` 数组里加一项。
 
+### 教学照片（Teaching 区块的「晾画绳」）
+
+把照片直接放进 `frontend_react/src/assets/teaching/`，不用改任何代码，页面会自动显示。
+
+- 按文件名排序，用数字前缀控制顺序：`01-...`、`02-...`
+- 文件名就是照片下面的说明文字：`02-watercolor-flowers.jpg` 会显示成 "Watercolor flowers"
+- 支持 jpg / png / webp / gif
+- 文件夹里的第一张照片也会用作 About 区块里 "Art Teacher" 卡片的图片
+
+### 其他文字
+
+都在 `content.js` 里：
+
+- `profile`：首页的名字、标签、简介、所在城市，以及 Instagram 链接（填上后左下角的 Instagram 按钮就能点）
+- `teaching`：教学区块的标题、数字卡片、「How I teach」四张卡片、晾画绳上的手写便签
+- `experiences`：经历时间线（页面上按年份倒序显示）
+- `coreSkills`、`additionalInfo`：技能区块的技能分组和 "Ready to work in Canada" 卡片
+
+### 插画区块
+
+`works` 里所有标签含 `Illustration` 的作品，会自动出现在「Paint the background」区块里，可以在那里切换。
+
 ## 本地运行
 
 第一次运行前先装依赖：

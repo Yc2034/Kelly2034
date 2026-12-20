@@ -1,18 +1,29 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 
-import { About, Footer, Header, Skills, Work } from './container';
-import { Navbar } from './components';
+import { About, Footer, Header, Illustration, Skills, Teaching, Work } from './container';
+import { LightboxProvider, Navbar, NavigationDots, SocialMedia } from './components';
 import './App.scss';
 
 const App = () => (
-  <div className="app">
-    <Navbar />
-    <Header />
-    <About />
-    <Work />
-    <Skills />
-    <Footer />
-  </div>
+  <MotionConfig reducedMotion="user">
+    <LightboxProvider>
+      <div className="app">
+        <Navbar />
+        <SocialMedia />
+        <NavigationDots />
+        <main>
+          <Header />
+          <Teaching />
+          <About />
+          <Illustration />
+          <Work />
+          <Skills />
+          <Footer />
+        </main>
+      </div>
+    </LightboxProvider>
+  </MotionConfig>
 );
 
 export default App;

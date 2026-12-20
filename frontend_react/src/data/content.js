@@ -38,6 +38,7 @@ import skills_animation from '../assets/content/skills/animation.png';
 import skills_figma from '../assets/content/skills/figma.png';
 import skills_premiere_pro from '../assets/content/skills/premiere-pro.png';
 import skills_aftereffect from '../assets/content/skills/aftereffect.png';
+import { teachingPhotos } from './teachingPhotos';
 
 export const works = [
   {
@@ -188,6 +189,12 @@ export const works = [
 
 export const abouts = [
   {
+    title: "Art Teacher",
+    description: "Teaching drawing, painting and crafts to young children in the US & Canada",
+    // Uses the first photo in src/assets/teaching/
+    imgUrl: teachingPhotos[0] ? teachingPhotos[0].src : abouts_illustrator,
+  },
+  {
     title: "Influencer",
     description: "Vlogger on Red and Tiktok with over 35,000 fans",
     imgUrl: abouts_influencer,
@@ -303,4 +310,116 @@ export const experiences = [
       },
     ],
   },
+  {
+    year: "2023",
+    works: [
+      {
+        name: "Art Instructor & Summer Camp Provider",
+        company: "N Art Studio · Toronto, ON",
+        desc: "2023 – 2024 · Step-by-step drawing, painting and craft classes, plus full-day summer camp childcare",
+      },
+    ],
+  },
+  {
+    year: "2024",
+    works: [
+      {
+        name: "Art Teacher & Childcare Provider",
+        company: "Galaxy Art Studio & After-School Program · Flushing, NY",
+        desc: "2024 – Oct 2026 · Group and 1:1 art classes, full-day childcare and after-school tutoring; coached students to art competition awards",
+      },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Added in the 2026 redesign (from the latest resume)
+// ---------------------------------------------------------------------------
+
+export const profile = {
+  name: "Molly",
+  fullName: "Molly Miao",
+  location: "Ottawa, ON, Canada",
+  // Shown as tags in the hero
+  roles: ["Art Teacher", "Early Childhood Educator", "Illustrator", "Graphic Designer", "UI/UX Designer"],
+  headline: "I teach little artists to draw, paint and believe in their ideas.",
+  summary:
+    "Patient, creative educator with over two years of art instruction, full-day childcare, summer camps and after-school tutoring across the United States and Canada, and an illustrator who still draws every day.",
+  // Paste a profile link here to make the Instagram button clickable
+  instagram: "",
+};
+
+export const teaching = {
+  title: "Little hands, <em>big</em> imaginations",
+  intro:
+    "I create safe, warm and engaging classrooms where children build confidence, creativity and social skills, one crayon line at a time.",
+  facts: [
+    { value: "2+", label: "years teaching young children" },
+    { value: "2", label: "art studios in the US & Canada" },
+    { value: "1:1", label: "and group classes, camps & after-school" },
+    { value: "🏆", label: "students coached to art competition awards" },
+  ],
+  approach: [
+    {
+      title: "Step by step",
+      text: "Big projects broken into small, doable steps so every child finishes proud of their work.",
+      color: "var(--sun)",
+    },
+    {
+      title: "Safe & supportive",
+      text: "Calm routines, close supervision and clear communication with parents and directors.",
+      color: "var(--leaf)",
+    },
+    {
+      title: "Confidence first",
+      text: "Positive reinforcement and individual support tailored to each child's pace and needs.",
+      color: "var(--berry)",
+    },
+    {
+      title: "Growing skills",
+      text: "Drawing, painting and tactile crafts that build fine motor skills, focus and teamwork.",
+      color: "var(--sky)",
+    },
+  ],
+  // Handwritten notes pinned between photos on the art line
+  notes: [
+    "Today we drew our dream castles! 🏰",
+    "Every child is an artist ✿",
+    "Mistakes become happy little clouds ☁",
+  ],
+};
+
+export const coreSkills = [
+  {
+    group: "Childcare & Education",
+    items: [
+      "Child Supervision & Safety",
+      "Classroom Management",
+      "After-School Tutoring",
+      "Lesson Planning",
+      "Full-Day Camp & Childcare Routines",
+      "Positive Reinforcement",
+    ],
+  },
+  {
+    group: "Collaboration & Work Style",
+    items: ["Team Player", "Clear & Proactive Communication", "Detail-Oriented", "Adaptable", "Dedicated"],
+  },
+  {
+    group: "Creative & Technical",
+    items: [
+      "Creative Art Instruction",
+      "Drawing & Painting",
+      "Graphic Design",
+      "Visual Storytelling",
+      "Adobe Photoshop",
+      "Procreate",
+    ],
+  },
+];
+
+export const additionalInfo = [
+  "Legally entitled to work in Canada",
+  "Ready to complete a Vulnerable Sector Check and First Aid & CPR certification on onboarding",
+  "Immunization records available on request",
 ];
