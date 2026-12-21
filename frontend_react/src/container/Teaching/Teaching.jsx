@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { HiArrowRight } from 'react-icons/hi';
 
@@ -12,45 +12,122 @@ const approachIcons = [Star, Heart, Flower, Sparkle];
 const noteColors = ['var(--sun)', 'var(--berry)', 'var(--sky)', 'var(--leaf)'];
 const tilts = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 
-// Photos and handwritten notes, alternating along the line.
-const buildRoll = () => {
+// Photos and handwritten notes, alternating along a line.
+const buildRoll = (photos, notes) => {
   const items = [];
-  const count = Math.max(teachingPhotos.length, teaching.notes.length);
+  const count = Math.max(photos.length, notes.length);
   for (let i = 0; i < count; i += 1) {
-    if (teachingPhotos[i]) items.push({ type: 'photo', index: i, ...teachingPhotos[i] });
-    if (teaching.notes[i]) items.push({ type: 'note', text: teaching.notes[i], color: noteColors[i % noteColors.length] });
+    if (photos[i]) items.push({ type: 'photo', index: i, ...photos[i] });
+    if (notes[i]) items.push({ type: 'note', text: notes[i], color: noteColors[i % noteColors.length] });
   }
   return items;
 };
 
-const roll = buildRoll();
+// One wall per category in content.js. Photos whose prefix matches no wall go on the first one.
+const known = teaching.walls.map((w) => w.category);
+const walls = teaching.walls.map((wall, i) => {
+  const photos = teachingPhotos.filter(
+    (p) => p.category === wall.category || (i === 0 && !known.includes(p.category)),
+  );
+  return { ...wall, photos, roll: buildRoll(photos, wall.notes || []) };
+});
 
-const ArtLine = () => {
-  const rollRef = useRef(null);
-  const viewportRef = useRef(null);
+const WallRow = ({ wall, rowIndex, isLast, progress, swing, onMeasure }) => {
+  const rowRef = useRef(null);
   const trackRef = useRef(null);
   const distRef = useRef(0);
-  const [dist, setDist] = useState(0);
   const openLightbox = useLightbox();
 
-  // How far the track has to travel sideways = how much extra height the section needs.
   useLayoutEffect(() => {
     const measure = () => {
-      if (!trackRef.current || !viewportRef.current) return;
-      const d = Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth);
+      if (!trackRef.current || !rowRef.current) return;
+      const d = Math.max(0, trackRef.current.scrollWidth - rowRef.current.clientWidth);
       distRef.current = d;
-      setDist(d);
+      onMeasure(rowIndex, d);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(trackRef.current);
-    ro.observe(viewportRef.current);
+    ro.observe(rowRef.current);
     return () => ro.disconnect();
+  }, [rowIndex, onMeasure]);
+
+  // Every row reaches its end at the same moment, so longer rows move faster.
+  const rawX = useTransform(progress, (p) => -p * distRef.current);
+  const x = useSpring(rawX, { stiffness: 220, damping: 40, mass: 0.4 });
+  const lightboxItems = wall.photos.map(({ src, caption }) => ({ src, caption }));
+
+  return (
+    <div className="artline__row" ref={rowRef}>
+      <motion.div className="artline__track" ref={trackRef} style={{ x }}>
+        <motion.div className="artline__item artline__item--label" style={{ rotate: swing }}>
+          <span className="artline__peg" aria-hidden="true" />
+          <div className="artline__label" style={{ '--label': wall.color }}>
+            <span className="artline__label-num">{wall.category}</span>
+            <h3>{wall.title}</h3>
+            {wall.subtitle && <p className="hand-text">{wall.subtitle}</p>}
+            <small>{`${wall.photos.length} photo${wall.photos.length === 1 ? '' : 's'}`}</small>
+          </div>
+          {rowIndex === 0 && (
+            <p className="artline__hint hand-text">
+              keep scrolling
+              <CurlyArrow className="artline__arrow" />
+            </p>
+          )}
+        </motion.div>
+
+        {wall.roll.map((item, i) => (
+          <motion.div
+            key={item.type === 'photo' ? item.src : item.text}
+            className={`artline__item artline__item--${item.type}`}
+            style={{ rotate: swing }}
+          >
+            <span className="artline__peg" aria-hidden="true" />
+            {item.type === 'photo' ? (
+              <button
+                type="button"
+                className="artline__photo"
+                style={{ '--tilt': `${tilts[(i + rowIndex) % tilts.length]}deg` }}
+                onClick={() => openLightbox(lightboxItems, item.index)}
+                aria-label={`Open photo: ${item.caption}`}
+              >
+                <img src={item.src} alt={item.caption} loading="lazy" draggable="false" />
+                <span className="hand-text">{item.caption}</span>
+              </button>
+            ) : (
+              <div className="artline__note" style={{ '--tilt': `${tilts[(i + rowIndex) % tilts.length]}deg`, background: item.color }}>
+                <p className="hand-text">{item.text}</p>
+              </div>
+            )}
+          </motion.div>
+        ))}
+
+        {isLast && (
+          <div className="artline__end">
+            <Sun className="artline__end-sun" />
+            <h3>
+              Every child is an <em>artist.</em>
+            </h3>
+            <a href="#contact" className="btn">
+              Let&apos;s talk about classes
+              <HiArrowRight />
+            </a>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+};
+
+const ArtLine = () => {
+  const rollRef = useRef(null);
+  const [dists, setDists] = useState(() => walls.map(() => 0));
+
+  const onMeasure = useCallback((i, d) => {
+    setDists((prev) => (prev[i] === d ? prev : prev.map((v, j) => (j === i ? d : v))));
   }, []);
 
   const { scrollYProgress } = useScroll({ target: rollRef, offset: ['start start', 'end end'] });
-  const rawX = useTransform(scrollYProgress, (p) => -p * distRef.current);
-  const x = useSpring(rawX, { stiffness: 220, damping: 40, mass: 0.4 });
 
   // Pictures swing on their pegs when you scroll fast.
   const velocity = useVelocity(scrollYProgress);
@@ -59,64 +136,22 @@ const ArtLine = () => {
     damping: 8,
   });
 
-  const photos = teachingPhotos.map(({ src, caption }) => ({ src, caption }));
-
   return (
-    <div className="artline" ref={rollRef} style={{ height: `calc(100vh + ${dist}px)` }}>
-      <div className="artline__sticky" ref={viewportRef}>
-        <motion.div className="artline__track" ref={trackRef} style={{ x }}>
-          <div className="artline__title">
-            <p className="eyebrow">From the art room</p>
-            <h3>
-              Our class
-              <br />
-              drying line
-            </h3>
-            <p className="hand-text">
-              keep scrolling to walk along it
-              <CurlyArrow className="artline__arrow" />
-            </p>
-          </div>
-
-          {roll.map((item, i) => (
-            <motion.div
-              key={item.type === 'photo' ? item.src : item.text}
-              className={`artline__item artline__item--${item.type}`}
-              style={{ rotate: swing }}
-            >
-              <span className="artline__peg" aria-hidden="true" />
-              {item.type === 'photo' ? (
-                <button
-                  type="button"
-                  className="artline__photo"
-                  style={{ '--tilt': `${tilts[i % tilts.length]}deg` }}
-                  onClick={() => openLightbox(photos, item.index)}
-                  aria-label={`Open photo: ${item.caption}`}
-                >
-                  <img src={item.src} alt={item.caption} draggable="false" />
-                  <span className="hand-text">{item.caption}</span>
-                </button>
-              ) : (
-                <div className="artline__note" style={{ '--tilt': `${tilts[i % tilts.length]}deg`, background: item.color }}>
-                  <p className="hand-text">{item.text}</p>
-                </div>
-              )}
-            </motion.div>
+    <div className="artline" ref={rollRef} style={{ height: `calc(100vh + ${Math.max(...dists)}px)` }}>
+      <div className="artline__sticky">
+        <div className="artline__rows">
+          {walls.map((wall, i) => (
+            <WallRow
+              key={wall.category}
+              wall={wall}
+              rowIndex={i}
+              isLast={i === walls.length - 1}
+              progress={scrollYProgress}
+              swing={swing}
+              onMeasure={onMeasure}
+            />
           ))}
-
-          <div className="artline__end">
-            <Sun className="artline__end-sun" />
-            <h3>
-              Every child
-              <br />
-              is an <em>artist.</em>
-            </h3>
-            <a href="#contact" className="btn">
-              Let&apos;s talk about classes
-              <HiArrowRight />
-            </a>
-          </div>
-        </motion.div>
+        </div>
 
         <div className="artline__progress" aria-hidden="true">
           <motion.span style={{ scaleX: scrollYProgress }} />

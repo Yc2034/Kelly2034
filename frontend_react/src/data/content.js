@@ -381,11 +381,31 @@ export const teaching = {
       color: "var(--sky)",
     },
   ],
-  // Handwritten notes pinned between photos on the art line
-  notes: [
-    "Today we drew our dream castles! 🏰",
-    "Every child is an artist ✿",
-    "Mistakes become happy little clouds ☁",
+  // The two photo walls. Photos in src/assets/teaching/ whose filename starts with
+  // `category` go on that wall; `notes` are the handwritten notes pinned between them.
+  walls: [
+    {
+      category: "01",
+      title: "Art classes",
+      subtitle: "drawing · painting · crafts",
+      color: "var(--sun)",
+      notes: [
+        "Today we drew our dream castles! 🏰",
+        "Every child is an artist ✿",
+        "Mistakes become happy little clouds ☁",
+      ],
+    },
+    {
+      category: "02",
+      title: "Childcare & everyday moments",
+      subtitle: "meals · games · celebrations",
+      color: "var(--leaf)",
+      notes: [
+        "Snack time is the best time 🍎",
+        "Friends who play together, grow together ♡",
+        "Happy birthday to you! 🎂",
+      ],
+    },
   ],
 };
 

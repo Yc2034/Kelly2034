@@ -12,21 +12,25 @@
 
 新增一张作品图：把图片放进 `src/assets/content/works/`，在 `content.js` 顶部 `import` 进来，再往 `works` 数组里加一项。
 
-### 教学照片（Teaching 区块的「晾画绳」）
+### 教学照片（Teaching 区块的两排「晾画绳」图片墙）
 
 把照片直接放进 `frontend_react/src/assets/teaching/`，不用改任何代码，页面会自动显示。
 
-- 按文件名排序，用数字前缀控制顺序：`01-...`、`02-...`
-- 文件名就是照片下面的说明文字：`02-watercolor-flowers.jpg` 会显示成 "Watercolor flowers"
+- 文件名格式：`类别-序号-说明.jpg`
+  - `01-` 开头 → 第一排「Art classes」（教画画）
+  - `02-` 开头 → 第二排「Childcare & everyday moments」（幼教日常）
+  - 序号控制同一排里的顺序：`01-07-...`、`02-06-...`
+  - 后面的部分就是照片下的说明文字：`01-07-watercolor-flowers.jpg` 会显示成 "Watercolor flowers"
 - 支持 jpg / png / webp / gif
-- 文件夹里的第一张照片也会用作 About 区块里 "Art Teacher" 卡片的图片
+- 两排的标题、副标题、穿插的手写便签，在 `content.js` 的 `teaching.walls` 里改
+- 第一张照片（`01-01-...`）也会用作 About 区块里 "Art Teacher" 卡片的图片
 
 ### 其他文字
 
 都在 `content.js` 里：
 
 - `profile`：首页的名字、标签、简介、所在城市，以及 Instagram 链接（填上后左下角的 Instagram 按钮就能点）
-- `teaching`：教学区块的标题、数字卡片、「How I teach」四张卡片、晾画绳上的手写便签
+- `teaching`：教学区块的标题、数字卡片、「How I teach」四张卡片、两排图片墙的设置
 - `experiences`：经历时间线（页面上按年份倒序显示）
 - `coreSkills`、`additionalInfo`：技能区块的技能分组和 "Ready to work in Canada" 卡片
 
