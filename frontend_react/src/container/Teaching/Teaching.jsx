@@ -1,24 +1,28 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
-import { HiArrowRight } from 'react-icons/hi';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion';
+import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';
 
 import { teaching } from '../../data/content';
 import { teachingPhotos } from '../../data/teachingPhotos';
 import { useLightbox } from '../../components';
-import { Sun, CurlyArrow } from '../../components/Doodles';
+import { Sun } from '../../components/Doodles';
 import './Teaching.scss';
 
 const noteColors = ['var(--sun)', 'var(--berry)', 'var(--sky)', 'var(--leaf)'];
 const tilts = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 
-// Photos and handwritten notes, alternating along a line.
+// Photos with the notes spread evenly between them.
 const buildRoll = (photos, notes) => {
-  const items = [];
-  const count = Math.max(photos.length, notes.length);
-  for (let i = 0; i < count; i += 1) {
-    if (photos[i]) items.push({ type: 'photo', index: i, ...photos[i] });
-    if (notes[i]) items.push({ type: 'note', text: notes[i], color: noteColors[i % noteColors.length] });
-  }
+  const after = new Map();
+  notes.forEach((text, j) => {
+    const at = photos.length ? Math.max(0, Math.round(((j + 1) * photos.length) / (notes.length + 1)) - 1) : -1;
+    after.set(at, [...(after.get(at) || []), { type: 'note', text, color: noteColors[j % noteColors.length] }]);
+  });
+  const items = [...(after.get(-1) || [])];
+  photos.forEach((photo, i) => {
+    items.push({ type: 'photo', index: i, ...photo });
+    items.push(...(after.get(i) || []));
+  });
   return items;
 };
 
@@ -31,130 +35,227 @@ const walls = teaching.walls.map((wall, i) => {
   return { ...wall, photos, roll: buildRoll(photos, wall.notes || []) };
 });
 
-const WallRow = ({ wall, rowIndex, isLast, progress, swing, onMeasure }) => {
-  const rowRef = useRef(null);
-  const trackRef = useRef(null);
-  const distRef = useRef(0);
-  const openLightbox = useLightbox();
+const isShort = (item) => item && item.type !== 'photo';
 
-  useLayoutEffect(() => {
-    const measure = () => {
-      if (!trackRef.current || !rowRef.current) return;
-      const d = Math.max(0, trackRef.current.scrollWidth - rowRef.current.clientWidth);
-      distRef.current = d;
-      onMeasure(rowIndex, d);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(trackRef.current);
-    ro.observe(rowRef.current);
-    return () => ro.disconnect();
-  }, [rowIndex, onMeasure]);
+// Lay the two walls out as columns in a checkerboard: photos on the top line and photos on the
+// lower line take turns, and a short item (name tag, note) on the top line shares its column
+// with whatever hangs below it.
+const buildColumns = () => {
+  const [first, second] = walls;
+  const top = [{ type: 'label', wall: 0 }, ...first.roll.map((it) => ({ ...it, wall: 0 }))];
+  const bottom = second
+    ? [{ type: 'label', wall: 1 }, ...second.roll.map((it) => ({ ...it, wall: 1 })), { type: 'end' }]
+    : [{ type: 'end' }];
+  const cols = [];
+  let turn = 'top';
+  while (top.length || bottom.length) {
+    if (turn === 'top' && top.length) {
+      const t = top.shift();
+      cols.push({ top: t, bottom: isShort(t) && bottom.length ? bottom.shift() : null });
+    } else if (bottom.length) {
+      const b = bottom.shift();
+      cols.push({ top: isShort(top[0]) ? top.shift() : null, bottom: b });
+    }
+    turn = turn === 'top' ? 'bottom' : 'top';
+  }
+  return cols;
+};
 
-  // Every row reaches its end at the same moment, so longer rows move faster.
-  const rawX = useTransform(progress, (p) => -p * distRef.current);
-  const x = useSpring(rawX, { stiffness: 220, damping: 40, mass: 0.4 });
-  const lightboxItems = wall.photos.map(({ src, caption }) => ({ src, caption }));
+const columns = buildColumns();
 
+const Item = ({ item, tilt, swing, onOpen }) => {
+  if (item.type === 'end') {
+    return (
+      <div className="artline__item artline__end">
+        <Sun className="artline__end-sun" />
+        <h3>
+          Every child is an <em>artist.</em>
+        </h3>
+        <a href="#contact" className="btn">
+          Let&apos;s talk about classes
+          <HiArrowRight />
+        </a>
+      </div>
+    );
+  }
+
+  const wall = walls[item.wall];
   return (
-    <div className="artline__row" ref={rowRef}>
-      <motion.div className="artline__track" ref={trackRef} style={{ x }}>
-        <motion.div className="artline__item artline__item--label" style={{ rotate: swing }}>
-          <span className="artline__peg" aria-hidden="true" />
-          <div className="artline__label" style={{ '--label': wall.color }}>
-            <span className="artline__label-num">{wall.category}</span>
-            <h3>{wall.title}</h3>
-            {wall.subtitle && <p className="hand-text">{wall.subtitle}</p>}
-            <small>{`${wall.photos.length} photo${wall.photos.length === 1 ? '' : 's'}`}</small>
-          </div>
-          {rowIndex === 0 && (
-            <p className="artline__hint hand-text">
-              keep scrolling
-              <CurlyArrow className="artline__arrow" />
-            </p>
-          )}
-        </motion.div>
-
-        {wall.roll.map((item, i) => (
-          <motion.div
-            key={item.type === 'photo' ? item.src : item.text}
-            className={`artline__item artline__item--${item.type}`}
-            style={{ rotate: swing }}
-          >
-            <span className="artline__peg" aria-hidden="true" />
-            {item.type === 'photo' ? (
-              <button
-                type="button"
-                className="artline__photo"
-                style={{ '--tilt': `${tilts[(i + rowIndex) % tilts.length]}deg` }}
-                onClick={() => openLightbox(lightboxItems, item.index)}
-                aria-label={`Open photo: ${item.caption}`}
-              >
-                <img src={item.src} alt={item.caption} loading="lazy" draggable="false" />
-                <span className="hand-text">{item.caption}</span>
-              </button>
-            ) : (
-              <div className="artline__note" style={{ '--tilt': `${tilts[(i + rowIndex) % tilts.length]}deg`, background: item.color }}>
-                <p className="hand-text">{item.text}</p>
-              </div>
-            )}
-          </motion.div>
-        ))}
-
-        {isLast && (
-          <div className="artline__end">
-            <Sun className="artline__end-sun" />
-            <h3>
-              Every child is an <em>artist.</em>
-            </h3>
-            <a href="#contact" className="btn">
-              Let&apos;s talk about classes
-              <HiArrowRight />
-            </a>
-          </div>
-        )}
-      </motion.div>
-    </div>
+    <motion.div className={`artline__item artline__item--${item.type}`} style={{ rotate: swing }}>
+      <span className="artline__peg" aria-hidden="true" />
+      {item.type === 'label' && (
+        <div className="artline__label" style={{ '--label': wall.color }}>
+          <span className="artline__label-num">{wall.category}</span>
+          <h3>{wall.title}</h3>
+          {wall.subtitle && <p className="hand-text">{wall.subtitle}</p>}
+          <small>{`${wall.photos.length} photo${wall.photos.length === 1 ? '' : 's'}`}</small>
+          {item.wall === 0 && <p className="artline__hint hand-text">drag or swipe ↔</p>}
+        </div>
+      )}
+      {item.type === 'photo' && (
+        <button
+          type="button"
+          className="artline__photo"
+          style={{ '--tilt': `${tilt}deg` }}
+          onClick={() => onOpen(item.wall, item.index)}
+          aria-label={`Open photo: ${item.caption}`}
+        >
+          <img src={item.src} alt={item.caption} loading="lazy" draggable="false" />
+          <span className="hand-text">{item.caption}</span>
+        </button>
+      )}
+      {item.type === 'note' && (
+        <div className="artline__note" style={{ '--tilt': `${tilt}deg`, background: item.color }}>
+          <p className="hand-text">{item.text}</p>
+        </div>
+      )}
+    </motion.div>
   );
 };
 
+// A horizontal strip you can drag with the mouse, swipe on a trackpad or phone,
+// or move with the arrow buttons, in either direction. Page scrolling is left alone.
 const ArtLine = () => {
-  const rollRef = useRef(null);
-  const [dists, setDists] = useState(() => walls.map(() => 0));
+  const viewportRef = useRef(null);
+  const drag = useRef({ active: false, moved: false });
+  const glide = useRef(0);
+  const [dragging, setDragging] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const scrollX = useMotionValue(0);
+  const progress = useMotionValue(0);
+  const openLightbox = useLightbox();
 
-  const onMeasure = useCallback((i, d) => {
-    setDists((prev) => (prev[i] === d ? prev : prev.map((v, j) => (j === i ? d : v))));
-  }, []);
-
-  const { scrollYProgress } = useScroll({ target: rollRef, offset: ['start start', 'end end'] });
-
-  // Pictures swing on their pegs when you scroll fast.
-  const velocity = useVelocity(scrollYProgress);
-  const swing = useSpring(useTransform(velocity, [-2, 0, 2], [10, 0, -10], { clamp: true }), {
-    stiffness: 120,
-    damping: 8,
+  // Pictures sway a little on their pegs while the strip moves.
+  const velocity = useVelocity(scrollX);
+  const swing = useSpring(useTransform(velocity, [-2500, 0, 2500], [5, 0, -5], { clamp: true }), {
+    stiffness: 140,
+    damping: 14,
   });
 
+  const onScroll = useCallback(() => {
+    const el = viewportRef.current;
+    const max = el.scrollWidth - el.clientWidth;
+    scrollX.set(el.scrollLeft);
+    progress.set(max > 0 ? el.scrollLeft / max : 0);
+    const start = el.scrollLeft < 4;
+    const end = el.scrollLeft > max - 4;
+    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }));
+  }, [scrollX, progress]);
+
+  useEffect(() => {
+    onScroll();
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(viewportRef.current);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(glide.current);
+    };
+  }, [onScroll]);
+
+  // Mouse drag with a little glide after letting go. Touch and trackpads scroll natively.
+  const onPointerDown = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = viewportRef.current;
+    cancelAnimationFrame(glide.current);
+    drag.current = {
+      active: true, moved: false, startX: e.clientX, startLeft: el.scrollLeft, lastX: e.clientX, lastT: performance.now(), v: 0,
+    };
+
+    const onMove = (ev) => {
+      const d = drag.current;
+      const dx = ev.clientX - d.startX;
+      if (!d.moved && Math.abs(dx) > 5) {
+        d.moved = true;
+        setDragging(true);
+      }
+      if (!d.moved) return;
+      const now = performance.now();
+      d.v = 0.8 * ((ev.clientX - d.lastX) / Math.max(1, now - d.lastT)) + 0.2 * d.v;
+      d.lastX = ev.clientX;
+      d.lastT = now;
+      el.scrollLeft = d.startLeft - dx;
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      drag.current.active = false;
+      setDragging(false);
+      let v = -drag.current.v * 16;
+      const step = () => {
+        if (Math.abs(v) < 0.5) return;
+        el.scrollLeft += v;
+        v *= 0.93;
+        glide.current = requestAnimationFrame(step);
+      };
+      if (drag.current.moved) glide.current = requestAnimationFrame(step);
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  // A drag shouldn't also open the photo it started on.
+  const onClickCapture = (e) => {
+    if (drag.current.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      drag.current.moved = false;
+    }
+  };
+
+  const nudge = (dir) => {
+    const el = viewportRef.current;
+    el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: 'smooth' });
+  };
+
+  const onOpen = (wallIndex, photoIndex) => {
+    const items = walls[wallIndex].photos.map(({ src, caption }) => ({ src, caption }));
+    openLightbox(items, photoIndex);
+  };
+
   return (
-    <div className="artline" ref={rollRef} style={{ height: `calc(100vh + ${Math.max(...dists)}px)` }}>
-      <div className="artline__sticky">
-        <div className="artline__rows">
-          {walls.map((wall, i) => (
-            <WallRow
-              key={wall.category}
-              wall={wall}
-              rowIndex={i}
-              isLast={i === walls.length - 1}
-              progress={scrollYProgress}
-              swing={swing}
-              onMeasure={onMeasure}
-            />
+    <div className="artline">
+      <div
+        className={`artline__viewport ${dragging ? 'is-dragging' : ''}`}
+        ref={viewportRef}
+        onScroll={onScroll}
+        onPointerDown={onPointerDown}
+        onClickCapture={onClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        tabIndex={0}
+        role="region"
+        aria-label="Photos from class. Drag, swipe or use the arrow keys to look left and right."
+      >
+        <div className="artline__track">
+          {columns.map((col, i) => (
+            // eslint-disable-next-line react/no-array-index-key
+            <div className="artline__col" key={i}>
+              {col.top && (
+                <div className="artline__slot artline__slot--top">
+                  <Item item={col.top} tilt={tilts[i % tilts.length]} swing={swing} onOpen={onOpen} />
+                </div>
+              )}
+              {col.bottom && (
+                <div className="artline__slot artline__slot--bottom">
+                  <Item item={col.bottom} tilt={tilts[(i + 3) % tilts.length]} swing={swing} onOpen={onOpen} />
+                </div>
+              )}
+            </div>
           ))}
         </div>
+      </div>
 
+      <div className="artline__controls">
+        <button type="button" onClick={() => nudge(-1)} disabled={edges.start} aria-label="Scroll left">
+          <HiArrowLeft />
+        </button>
         <div className="artline__progress" aria-hidden="true">
-          <motion.span style={{ scaleX: scrollYProgress }} />
+          <motion.span style={{ scaleX: progress }} />
         </div>
+        <button type="button" onClick={() => nudge(1)} disabled={edges.end} aria-label="Scroll right">
+          <HiArrowRight />
+        </button>
       </div>
     </div>
   );

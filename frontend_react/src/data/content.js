@@ -328,11 +328,11 @@ export const teaching = {
   facts: [
     { value: "2+", label: "years teaching young children" },
     { value: "2", label: "art studios in the US & Canada" },
-    { value: "1:1", label: "and group classes, camps & after-school" },
+    { value: "1:many", label: "group art teaching + after-school care" },
     { value: "🏆", label: "students coached to art competition awards" },
   ],
   // The two photo walls. Photos in src/assets/teaching/ whose filename starts with
-  // `category` go on that wall; `notes` are the handwritten notes pinned between them.
+  // `category` go on that wall; `notes` are the handwritten notes spread between them (2 looks best).
   walls: [
     {
       category: "01",
@@ -342,7 +342,6 @@ export const teaching = {
       notes: [
         "Today we drew our dream castles! 🏰",
         "Every child is an artist ✿",
-        "Mistakes become happy little clouds ☁",
       ],
     },
     {
@@ -353,7 +352,6 @@ export const teaching = {
       notes: [
         "Snack time is the best time 🍎",
         "Friends who play together, grow together ♡",
-        "Happy birthday to you! 🎂",
       ],
     },
   ],
