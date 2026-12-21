@@ -16,8 +16,8 @@ const App = () => (
           <Header />
           <Teaching />
           <Illustration />
-          <Work />
           <Skills />
+          <Work />
           <Footer />
         </main>
       </div>

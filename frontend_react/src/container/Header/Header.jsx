@@ -18,6 +18,9 @@ const Parallax = ({ mx, my, depth, className, children }) => {
   );
 };
 
+// The three round badges floating around the photo.
+const heroBadges = ['🎨', '🖍️', '✏️'];
+
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
@@ -89,9 +92,9 @@ const Header = () => {
           </Parallax>
 
           <Parallax mx={mx} my={my} depth={26} className="hero__badges">
-            {[images.figma, images.ps, images.ai].map((icon, i) => (
+            {heroBadges.map((icon, i) => (
               <div className={`hero__badge hero__badge--${i + 1}`} key={`badge-${i}`}>
-                <img src={icon} alt="" />
+                <span aria-hidden="true">{icon}</span>
               </div>
             ))}
           </Parallax>

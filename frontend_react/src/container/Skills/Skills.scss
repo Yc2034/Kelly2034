@@ -55,10 +55,14 @@
       height: 52%;
       object-fit: contain;
     }
+
+    span {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
   }
 
   &:hover div {
-    background: #fff4d6;
     box-shadow: 3px 3px 0 var(--ink);
   }
 

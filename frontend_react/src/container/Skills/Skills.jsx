@@ -38,7 +38,7 @@ const Skills = () => {
                 key={skill.name}
               >
                 <div style={skill.bgColor ? { backgroundColor: skill.bgColor } : undefined}>
-                  <img src={skill.icon} alt="" />
+                  {skill.icon ? <img src={skill.icon} alt="" /> : <span aria-hidden="true">{skill.emoji}</span>}
                 </div>
                 <p className="p-text">{skill.name}</p>
               </motion.div>
@@ -108,5 +108,5 @@ const Skills = () => {
 export default AppWrap(
   MotionWrap(Skills, 'app__skills'),
   'skills',
-  'app__whitebg',
+  'app__primarybg',
 );

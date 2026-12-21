@@ -25,16 +25,7 @@ import works_illustration_5 from '../assets/content/works/illustration-5.jpg';
 import works_graphic_design_5 from '../assets/content/works/graphic-design-5.png';
 import works_publisher_6 from '../assets/content/works/publisher-6.png';
 import works_illustration_6 from '../assets/content/works/illustration-6.jpg';
-import skills_html from '../assets/content/skills/html.png';
-import skills_adobe_xd from '../assets/content/skills/adobe-xd.png';
 import skills_photoshop from '../assets/content/skills/photoshop.png';
-import skills_css from '../assets/content/skills/css.png';
-import skills_illustrator from '../assets/content/skills/illustrator.png';
-import skills_indesign from '../assets/content/skills/indesign.png';
-import skills_animation from '../assets/content/skills/animation.png';
-import skills_figma from '../assets/content/skills/figma.png';
-import skills_premiere_pro from '../assets/content/skills/premiere-pro.png';
-import skills_aftereffect from '../assets/content/skills/aftereffect.png';
 
 export const works = [
   {
@@ -183,57 +174,16 @@ export const works = [
   },
 ];
 
+// "My toolbox" in the Skills section. Use `emoji` for an icon, or import an image and use `icon`.
 export const skills = [
-  {
-    name: "Html",
-    bgColor: "",
-    icon: skills_html,
-  },
-  {
-    name: "Adobe XD",
-    bgColor: "",
-    icon: skills_adobe_xd,
-  },
-  {
-    name: "Photoshop",
-    bgColor: "",
-    icon: skills_photoshop,
-  },
-  {
-    name: "CSS",
-    bgColor: "",
-    icon: skills_css,
-  },
-  {
-    name: "Illustrator",
-    bgColor: "",
-    icon: skills_illustrator,
-  },
-  {
-    name: "InDesign",
-    bgColor: "",
-    icon: skills_indesign,
-  },
-  {
-    name: "Animation",
-    bgColor: "",
-    icon: skills_animation,
-  },
-  {
-    name: "Figma",
-    bgColor: "",
-    icon: skills_figma,
-  },
-  {
-    name: "Premiere Pro",
-    bgColor: "",
-    icon: skills_premiere_pro,
-  },
-  {
-    name: "AfterEffect",
-    bgColor: "",
-    icon: skills_aftereffect,
-  },
+  { name: "Drawing", emoji: "✏️", bgColor: "#fff4d6" },
+  { name: "Crayons & Markers", emoji: "🖍️", bgColor: "#fde6ec" },
+  { name: "Watercolor", emoji: "🎨", bgColor: "#e3eff8" },
+  { name: "Acrylic Painting", emoji: "🖌️", bgColor: "#e7f1e2" },
+  { name: "Crafts & Collage", emoji: "✂️", bgColor: "#efe9fb" },
+  { name: "Storytelling", emoji: "📚", bgColor: "#fff4d6" },
+  { name: "Procreate", emoji: "📱", bgColor: "#fde6ec" },
+  { name: "Photoshop", icon: skills_photoshop, bgColor: "#e3eff8" },
 ];
 
 export const experiences = [
