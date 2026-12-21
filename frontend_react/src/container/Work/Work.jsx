@@ -3,24 +3,25 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import { works } from '../../data/content';
-import { useLightbox } from '../../components';
 import { Sparkle } from '../../components/Doodles';
+import GraphicBoard from './GraphicBoard';
+import UiViewer from './UiViewer';
+import PictureBook from './PictureBook';
 import './Work.scss';
 
-const filters = ['All', 'UI', 'Graphic', 'Illustration', 'Publisher'];
-const tagColors = {
-  UI: 'var(--sky)',
-  Graphic: 'var(--sun)',
-  Illustration: 'var(--berry)',
-  Publisher: 'var(--leaf)',
-};
+// Illustration has its own section, so Work shows the other three kinds.
+// `tag` matches the tags in content.js; each kind gets its own way of being shown.
+const categories = [
+  { tag: 'Graphic', label: 'Graphic Design', note: 'posters · branding · editorial', color: 'var(--sun)', Panel: GraphicBoard },
+  { tag: 'UI', label: 'UI / UX Design', note: 'websites · apps', color: 'var(--sky)', Panel: UiViewer },
+  { tag: 'Publisher', label: 'Picture Books', note: 'published illustrations', color: 'var(--berry)', Panel: PictureBook },
+];
 
 const Work = () => {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const openLightbox = useLightbox();
-
-  const filterWork = activeFilter === 'All' ? works : works.filter((work) => work.tags.includes(activeFilter));
-  const lightboxItems = filterWork.map((w) => ({ src: w.imgUrl, caption: w.description }));
+  const [active, setActive] = useState(0);
+  const category = categories[active];
+  const items = works.filter((w) => w.tags.includes(category.tag));
+  const { Panel } = category;
 
   return (
     <>
@@ -34,59 +35,41 @@ const Work = () => {
         </h2>
       </div>
 
-      <div className="app__work-filter" role="tablist" aria-label="Filter work">
-        {filters.map((item) => {
-          const count = item === 'All' ? works.length : works.filter((w) => w.tags.includes(item)).length;
-          return (
+      <div className="work">
+        <div className="work__tabs" role="tablist" aria-label="Kinds of work">
+          {categories.map((c, i) => (
             <button
               type="button"
               role="tab"
-              aria-selected={activeFilter === item}
-              key={item}
-              onClick={() => setActiveFilter(item)}
-              className={`app__work-filter-item ${activeFilter === item ? 'item-active' : ''}`}
+              key={c.tag}
+              id={`work-tab-${c.tag}`}
+              aria-selected={active === i}
+              aria-controls="work-panel"
+              className={`work__tab ${active === i ? 'is-active' : ''}`}
+              style={{ '--tab': c.color }}
+              onClick={() => setActive(i)}
             >
-              {activeFilter === item && (
-                <motion.span layoutId="work-filter" className="app__work-filter-bg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
-              )}
-              <span className="app__work-filter-label">
-                {item}
-                <small>{count}</small>
-              </span>
+              <span>{c.label}</span>
+              <small>{works.filter((w) => w.tags.includes(c.tag)).length}</small>
             </button>
-          );
-        })}
-      </div>
-
-      <motion.div layout className="app__work-portfolio">
-        <AnimatePresence mode="popLayout">
-          {filterWork.map((work, index) => (
-            <motion.button
-              type="button"
-              layout
-              key={work.imgUrl}
-              className="app__work-item"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.35 }}
-              onClick={() => openLightbox(lightboxItems, index)}
-            >
-              <div className="app__work-img">
-                <img src={work.imgUrl} alt={work.description} loading="lazy" />
-              </div>
-
-              <div className="app__work-content">
-                <span className="app__work-tag" style={{ '--tag': tagColors[work.tags[0]] }}>
-                  {work.tags[0]}
-                </span>
-                <h4 className="bold-text">{work.title}</h4>
-                <p className="p-text">{work.description}</p>
-              </div>
-            </motion.button>
           ))}
-        </AnimatePresence>
-      </motion.div>
+        </div>
+
+        <div className="work__sheet" id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${category.tag}`} style={{ '--tab': category.color }}>
+          <p className="work__note hand-text">{category.note}</p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={category.tag}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+            >
+              <Panel items={items} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
     </>
   );
 };

@@ -12,6 +12,16 @@
 
 新增一张作品图：把图片放进 `src/assets/content/works/`，在 `content.js` 顶部 `import` 进来，再往 `works` 数组里加一项。
 
+### Work 区块（作品集）
+
+`works` 里按标签分到三个分页，标签含 `Illustration` 的不在这里出现（它们在插画区块里）：
+
+- `Graphic` → Graphic Design：贴着胶带的作品墙
+- `UI` → UI / UX Design：浏览器窗口 + 项目列表
+- `Publisher` → Picture Books：可以翻页的绘本
+
+每个作品可以有一个 `thumb`（缩略图，列表里显示用），点开放大时才加载 `imgUrl` 原图。大图（长边超过 1000px）建议做一张长边 960px 的 jpg 放进 `src/assets/content/works/thumbs/`；不加 `thumb` 也能用，只是会直接加载原图。
+
 ### 教学照片（Teaching 区块的两排「晾画绳」图片墙）
 
 把照片直接放进 `frontend_react/src/assets/teaching/`，不用改任何代码，页面会自动显示。

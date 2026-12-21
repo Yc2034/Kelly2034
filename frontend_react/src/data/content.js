@@ -25,8 +25,22 @@ import works_illustration_5 from '../assets/content/works/illustration-5.jpg';
 import works_graphic_design_5 from '../assets/content/works/graphic-design-5.png';
 import works_publisher_6 from '../assets/content/works/publisher-6.png';
 import works_illustration_6 from '../assets/content/works/illustration-6.jpg';
+// Small copies shown in the Work section; the full image opens on click.
+import thumb_graphic_design from '../assets/content/works/thumbs/graphic-design.jpg';
+import thumb_graphic_design_2 from '../assets/content/works/thumbs/graphic-design-2.jpg';
+import thumb_graphic_design_3 from '../assets/content/works/thumbs/graphic-design-3.jpg';
+import thumb_graphic_design_4 from '../assets/content/works/thumbs/graphic-design-4.jpg';
+import thumb_graphic_design_5 from '../assets/content/works/thumbs/graphic-design-5.jpg';
+import thumb_magazine_layout_design from '../assets/content/works/thumbs/magazine-layout-design.jpg';
+import thumb_website_design from '../assets/content/works/thumbs/website-design.jpg';
+import thumb_ui_interface_design from '../assets/content/works/thumbs/ui-interface-design.jpg';
+import thumb_ui_design from '../assets/content/works/thumbs/ui-design.jpg';
+import thumb_ui_interface_design_2 from '../assets/content/works/thumbs/ui-interface-design-2.jpg';
+import thumb_ui_interface_design_3 from '../assets/content/works/thumbs/ui-interface-design-3.jpg';
+import thumb_ui_interface_design_4 from '../assets/content/works/thumbs/ui-interface-design-4.jpg';
 import skills_photoshop from '../assets/content/skills/photoshop.png';
 
+// `thumb` is optional: a smaller copy shown in the grid. Without it the full image is used.
 export const works = [
   {
     title: "Illustration",
@@ -44,24 +58,28 @@ export const works = [
     title: "Graphic Design",
     description: "Graphic Design series for 4 seasons",
     imgUrl: works_graphic_design,
+    thumb: thumb_graphic_design,
     tags: ["Graphic"],
   },
   {
     title: "Website Design",
     description: "Website Interface Design using Figma",
     imgUrl: works_website_design,
+    thumb: thumb_website_design,
     tags: ["UI"],
   },
   {
     title: "UI Interface Design",
     description: "UI Interface Design using Figma",
     imgUrl: works_ui_interface_design,
+    thumb: thumb_ui_interface_design,
     tags: ["UI"],
   },
   {
     title: "Magazine Layout Design",
     description: "Magazine layout design using InDesign",
     imgUrl: works_magazine_layout_design,
+    thumb: thumb_magazine_layout_design,
     tags: ["Graphic"],
   },
   {
@@ -74,12 +92,14 @@ export const works = [
     title: "UI Design",
     description: "UI Personal Brand Design",
     imgUrl: works_ui_design,
+    thumb: thumb_ui_design,
     tags: ["UI"],
   },
   {
     title: "Graphic Design",
     description: "Graphic design for personal logo",
     imgUrl: works_graphic_design_2,
+    thumb: thumb_graphic_design_2,
     tags: ["Graphic"],
   },
   {
@@ -116,18 +136,21 @@ export const works = [
     title: "Graphic Design",
     description: "Graphic poster design ",
     imgUrl: works_graphic_design_3,
+    thumb: thumb_graphic_design_3,
     tags: ["Graphic"],
   },
   {
     title: "Graphic Design",
     description: "Graphic & Illustration design for media cover",
     imgUrl: works_graphic_design_4,
+    thumb: thumb_graphic_design_4,
     tags: ["Graphic"],
   },
   {
     title: "UI Interface Design",
     description: "UI Interface Design Series",
     imgUrl: works_ui_interface_design_2,
+    thumb: thumb_ui_interface_design_2,
     tags: ["UI"],
   },
   {
@@ -140,12 +163,14 @@ export const works = [
     title: "UI Interface Design",
     description: "Coffee shop mock design on desktop and mobile",
     imgUrl: works_ui_interface_design_3,
+    thumb: thumb_ui_interface_design_3,
     tags: ["UI"],
   },
   {
     title: "UI Interface Design",
     description: "UI/UX design for coffee shop using Figma",
     imgUrl: works_ui_interface_design_4,
+    thumb: thumb_ui_interface_design_4,
     tags: ["UI"],
   },
   {
@@ -158,6 +183,7 @@ export const works = [
     title: "Graphic Design",
     description: "Graphic Design for Area Map",
     imgUrl: works_graphic_design_5,
+    thumb: thumb_graphic_design_5,
     tags: ["Graphic"],
   },
   {

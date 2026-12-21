@@ -60,9 +60,9 @@ const Footer = () => {
               <img src={images.email} alt="" />
               <span>mollymiao0302@gmail.com</span>
             </a>
-            <a href="tel:+1 3433668221" className="app__footer-card">
+            <a href="tel:+1 9734892350" className="app__footer-card">
               <img src={images.mobile} alt="" />
-              <span>+1 3433668221</span>
+              <span>+1 9734892350</span>
             </a>
           </div>
 
