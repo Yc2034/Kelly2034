@@ -1,7 +1,7 @@
 import React from 'react';
 import { MotionConfig } from 'framer-motion';
 
-import { About, Footer, Header, Illustration, Skills, Teaching, Work } from './container';
+import { Footer, Header, Illustration, Skills, Teaching, Work } from './container';
 import { LightboxProvider, Navbar, NavigationDots, SocialMedia } from './components';
 import './App.scss';
 
@@ -15,7 +15,6 @@ const App = () => (
         <main>
           <Header />
           <Teaching />
-          <About />
           <Illustration />
           <Work />
           <Skills />

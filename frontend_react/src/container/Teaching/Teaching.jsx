@@ -5,10 +5,9 @@ import { HiArrowRight } from 'react-icons/hi';
 import { teaching } from '../../data/content';
 import { teachingPhotos } from '../../data/teachingPhotos';
 import { useLightbox } from '../../components';
-import { Sun, Star, Heart, Flower, Sparkle, CurlyArrow } from '../../components/Doodles';
+import { Sun, CurlyArrow } from '../../components/Doodles';
 import './Teaching.scss';
 
-const approachIcons = [Star, Heart, Flower, Sparkle];
 const noteColors = ['var(--sun)', 'var(--berry)', 'var(--sky)', 'var(--leaf)'];
 const tilts = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 
@@ -195,29 +194,6 @@ const Teaching = () => (
           </motion.li>
         ))}
       </ul>
-
-      <div className="teaching__approach">
-        <h3 className="hand-text">How I teach</h3>
-        <div className="teaching__approach-grid">
-          {teaching.approach.map((card, i) => {
-            const Icon = approachIcons[i % approachIcons.length];
-            return (
-              <motion.article
-                key={card.title}
-                style={{ '--card-color': card.color }}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-              >
-                <Icon className="teaching__approach-icon" color={card.color} />
-                <h4 className="bold-text">{card.title}</h4>
-                <p className="p-text">{card.text}</p>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
     </div>
 
     <ArtLine />

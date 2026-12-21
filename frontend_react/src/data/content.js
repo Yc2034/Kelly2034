@@ -25,9 +25,6 @@ import works_illustration_5 from '../assets/content/works/illustration-5.jpg';
 import works_graphic_design_5 from '../assets/content/works/graphic-design-5.png';
 import works_publisher_6 from '../assets/content/works/publisher-6.png';
 import works_illustration_6 from '../assets/content/works/illustration-6.jpg';
-import abouts_influencer from '../assets/content/abouts/influencer.jpg';
-import abouts_designer from '../assets/content/abouts/designer.jpg';
-import abouts_illustrator from '../assets/content/abouts/illustrator.jpg';
 import skills_html from '../assets/content/skills/html.png';
 import skills_adobe_xd from '../assets/content/skills/adobe-xd.png';
 import skills_photoshop from '../assets/content/skills/photoshop.png';
@@ -38,7 +35,6 @@ import skills_animation from '../assets/content/skills/animation.png';
 import skills_figma from '../assets/content/skills/figma.png';
 import skills_premiere_pro from '../assets/content/skills/premiere-pro.png';
 import skills_aftereffect from '../assets/content/skills/aftereffect.png';
-import { teachingPhotos } from './teachingPhotos';
 
 export const works = [
   {
@@ -187,30 +183,6 @@ export const works = [
   },
 ];
 
-export const abouts = [
-  {
-    title: "Art Teacher",
-    description: "Teaching drawing, painting and crafts to young children in the US & Canada",
-    // Uses the first photo in src/assets/teaching/
-    imgUrl: teachingPhotos[0] ? teachingPhotos[0].src : abouts_illustrator,
-  },
-  {
-    title: "Influencer",
-    description: "Vlogger on Red and Tiktok with over 35,000 fans",
-    imgUrl: abouts_influencer,
-  },
-  {
-    title: "Designer",
-    description: "UI/UX and digital product designer",
-    imgUrl: abouts_designer,
-  },
-  {
-    title: "Illustrator",
-    description: "Illustrator with published books, magazines",
-    imgUrl: abouts_illustrator,
-  },
-];
-
 export const skills = [
   {
     name: "Html",
@@ -341,7 +313,7 @@ export const profile = {
   fullName: "Molly Miao",
   location: "Ottawa, ON, Canada",
   // Shown as tags in the hero
-  roles: ["Art Teacher", "Early Childhood Educator", "Illustrator", "Graphic Designer", "UI/UX Designer"],
+  roles: ["Art Teacher", "Early Childhood Educator", "Illustrator", "Graphic Designer", "UI/UX Designer", "Influencer"],
   headline: "I teach little artists to draw, paint and believe in their ideas.",
   summary:
     "Patient, creative educator with over two years of art instruction, full-day childcare, summer camps and after-school tutoring across the United States and Canada, and an illustrator who still draws every day.",
@@ -358,28 +330,6 @@ export const teaching = {
     { value: "2", label: "art studios in the US & Canada" },
     { value: "1:1", label: "and group classes, camps & after-school" },
     { value: "🏆", label: "students coached to art competition awards" },
-  ],
-  approach: [
-    {
-      title: "Step by step",
-      text: "Big projects broken into small, doable steps so every child finishes proud of their work.",
-      color: "var(--sun)",
-    },
-    {
-      title: "Safe & supportive",
-      text: "Calm routines, close supervision and clear communication with parents and directors.",
-      color: "var(--leaf)",
-    },
-    {
-      title: "Confidence first",
-      text: "Positive reinforcement and individual support tailored to each child's pace and needs.",
-      color: "var(--berry)",
-    },
-    {
-      title: "Growing skills",
-      text: "Drawing, painting and tactile crafts that build fine motor skills, focus and teamwork.",
-      color: "var(--sky)",
-    },
   ],
   // The two photo walls. Photos in src/assets/teaching/ whose filename starts with
   // `category` go on that wall; `notes` are the handwritten notes pinned between them.
